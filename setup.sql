@@ -44,6 +44,10 @@ SELECT anon.init();
 -- Secret key used to pseudonymize values. Change this before use.
 ALTER DATABASE example_db SET app.masking_key TO 'changeme';
 
-CREATE USER teacher_1 WITH PASSWORD 'teacher_1';
-GRANT CONNECT ON DATABASE example_db TO teacher_1;
-GRANT pg_read_all_data TO teacher_1;
+CREATE USER administrator WITH PASSWORD 'password_1';
+GRANT CONNECT ON DATABASE example_db TO administrator;
+GRANT pg_read_all_data TO administrator;
+GRANT pg_write_all_data TO administrator;
+CREATE USER non_pii_user WITH PASSWORD 'password_2';
+GRANT CONNECT ON DATABASE example_db TO non_pii_user;
+GRANT pg_read_all_data TO non_pii_user;
