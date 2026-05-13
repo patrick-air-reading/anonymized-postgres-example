@@ -23,6 +23,8 @@ if ! gosu postgres psql -lqt | cut -d \| -f 1 | grep -qw example_db; then
     gosu postgres psql -d example_db -f /docker-entrypoint-initdb.d/setup.sql
 fi
 
+gosu postgres psql -d example_db -f /docker-entrypoint-initdb.d/masking.sql
+
 shutdown_postgres() {
     gosu postgres "$PG_BIN/pg_ctl" -D "$PG_DATA" stop -m fast
 }

@@ -47,12 +47,3 @@ ALTER DATABASE example_db SET app.masking_key TO 'changeme';
 CREATE USER teacher_1 WITH PASSWORD 'teacher_1';
 GRANT CONNECT ON DATABASE example_db TO teacher_1;
 GRANT pg_read_all_data TO teacher_1;
-
--- Deterministic, one-way pseudonymization: same input + key always produces the same output.
--- Changing app.masking_key rotates all masked values without touching the real data.
-CREATE OR REPLACE FUNCTION anon.mask_last_name(val TEXT) RETURNS TEXT AS $$
-    SELECT substr(encode(hmac(val, current_setting('app.masking_key'), 'sha256'), 'hex'), 1, 10);
-$$ LANGUAGE SQL STABLE;
-
-SECURITY LABEL FOR anon ON ROLE teacher_1 IS 'MASKED';
-SECURITY LABEL FOR anon ON COLUMN students.last_name IS 'MASKED WITH FUNCTION anon.mask_last_name(last_name)';

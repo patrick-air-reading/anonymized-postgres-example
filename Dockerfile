@@ -19,6 +19,7 @@ RUN PG_VERSION=$(ls /etc/postgresql/) && \
     echo "host all all 0.0.0.0/0 scram-sha-256" >> /etc/postgresql/$PG_VERSION/main/pg_hba.conf
 
 COPY setup.sql /docker-entrypoint-initdb.d/setup.sql
+COPY masking.sql /docker-entrypoint-initdb.d/masking.sql
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
